@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Pair-marginal extension and fractional transversal clique decompositions"
+  description: >-
+    A one-sided bound on pair densities gives a joint law on a finite product.
+    For locally balanced partite graphs it yields fractional clique decompositions
+    with a missing degree fraction of optimal order 1/r.
+  authors: ["James Kurz"]
+  responsible_maintainers: ["James Kurz"]
+  affiliation: "Independent Researcher"
+  email: "james.kurz@gmail.com"
+  orcid: "0009-0005-1784-7675"
+  license: "MIT"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C70", "05C35", "60E05"]
+sources:
+  - title: "Pair-Marginal Extension and Fractional Clique Decompositions of Partite Graphs"
+    authors: ["James Kurz"]
+    type: "original-proof"
+    location: "paper/paper.tex, Sections 1–5"
+    relationship: "other"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Companion manuscript and original proof development released together."
+  - title: "An improved minimum degree threshold for fractional clique decompositions in partite graphs"
+    id: "arXiv:2611.08432"
+    relationship: "background"
+  - title: "Clique decompositions of multipartite graphs and completion of Latin squares"
+    id: "arXiv:1603.01043"
+    relationship: "background"
+    note: "Only the paper's integral applications use Corollary 1.6."
+related_formalizations: []
+status:
+  scope: >-
+    Finite pair extension under both caps, both fractional graph bounds, the
+    colored obstruction and the asymptotic order of the uniform deficit.
+    The comparison between the denominators, the sharper degree condition (2),
+    graphs without parts, transversal patterns, weight bounds, integral completion,
+    designs, Sherali–Adams and continuous copula deductions are outside the audited claims.
+    The six deliberate Comparator statement holes are confined to PalomarChallenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI-assisted mathematical development and Lean formalization"
+      tool_setup: "Lean 4.37.0, Mathlib v4.37.0, Lake, leanchecker and exact polynomial arithmetic"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Apple silicon for proof replay"
+      prompting_notes: "Develop and audit the linear triangle argument, formalize the finite results and replay the proof."
+  spend_usd: "not tracked"
+  notes: "James Kurz directed AI-assisted proof discovery, formalization, review and manuscript preparation. A complete model inventory was not recorded."
+fidelity:
+  divergences: "The formal graph statement also allows the empty part size. The order theorem uses the linear lower estimate on the deficit."
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "Local kernel replay, theorem axiom inspection, unsandboxed local Comparator and exact scalar checks. No registry or independent peer review is asserted."
+alignment:
+  namespace: "PairExtension"
+  statements:
+    - {source: "Theorem 1, linear", lean: PairExtension.Partite.decompositionLinear, module: Pair.Decomposition, status: proved}
+    - {source: "Theorem 1, harmonic", lean: PairExtension.Partite.decompositionHarmonic, module: Pair.Decomposition, status: proved}
+    - {source: "Theorem 2, linear", lean: PairExtension.pairExtensionLinear, module: Pair.Thresholds, status: proved}
+    - {source: "Theorem 2, harmonic", lean: PairExtension.pairExtensionHarmonic, module: Pair.Thresholds, status: proved}
+    - {source: "Theorem 3, degree", lean: PairExtension.Partite.coloredDegree, module: Pair.Obstruction, status: proved}
+    - {source: "Theorem 3, obstruction", lean: PairExtension.Partite.noDecomposition, module: Pair.Obstruction, status: proved}
+    - {source: "Theorem 3, linear and obstruction bounds", lean: PairExtension.Partite.deficitBounds, module: Pair.Order, status: proved}
+    - {source: "Theorem 3, order", lean: PairExtension.Partite.optimalOrder, module: Pair.Order, status: proved}
+acknowledgements: "Lean and Mathlib contributors"

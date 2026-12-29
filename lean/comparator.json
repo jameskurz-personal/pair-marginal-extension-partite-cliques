@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "PalomarPair.pairExtensionLinear",
+    "PalomarPair.pairExtensionHarmonic",
+    "PalomarPair.decompositionLinear",
+    "PalomarPair.decompositionHarmonic",
+    "PalomarPair.noDecomposition",
+    "PalomarPair.optimalOrder"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

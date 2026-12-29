@@ -1,0 +1,800 @@
+% James Kurz · Independent Researcher · james.kurz@gmail.com · ORCID 0009-0005-1784-7675
+% Copyright 2026 James Kurz. Creative Commons Attribution 4.0 International.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.04in,top=1.00in,headheight=14pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{153C52}
+\definecolor{accent}{HTML}{00655F}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdfauthor={James Kurz},pdftitle={Pair-Marginal Extension and Fractional Clique Decompositions of Partite Graphs},
+ pdfsubject={Combinatorics and probability. CC BY 4.0}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink} Pair marginals and fractional clique decompositions}
+\fancyhead[R]{\small\scshape\color{ink} James Kurz}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt}{4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\dd}{\widehat\delta}
+\newcommand{\Dhar}{\widetilde D_r}
+\newcommand{\BH}{\widetilde B_r}
+\newcommand{\Er}{E_r}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\SA}{\mathrm{SA}_2}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\OA}{\mathrm{OA}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\begin{document}
+\fancypagestyle{opening}{
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\small\thepage}
+  \fancyfoot[L]{\footnotesize\copyright\ 2026 James Kurz}
+  \fancyfoot[R]{\footnotesize\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}}
+\thispagestyle{opening}
+\begin{center}
+{\LARGE\bfseries\color{ink} Pair-Marginal Extension and Fractional\\[3pt]
+Clique Decompositions of Partite Graphs\par}
+\vspace{10pt}
+{\large James Kurz}\\[3pt]
+Independent Researcher \quad
+\href{mailto:james.kurz@gmail.com}{\texttt{james.kurz@gmail.com}}\\[2pt]
+{\small\href{https://orcid.org/0009-0005-1784-7675}{ORCID 0009-0005-1784-7675}}
+\end{center}
+\begin{quotation}\small\noindent
+\textbf{Abstract.}
+For every $r\ge3$ and every part size $n$, a locally balanced $r$-partite graph
+has a fractional $K_r$-decomposition if its partite minimum degree is at least
+$(1-1/(9r-8))n$. A refinement replaces $9r-8$ by $8r+O(\log r)$. For $r\ge4$
+this raises the sufficient missing fraction from the order $1/r^2$ of Longbrake,
+Simkin, Yepremyan and Zheng to $1/r$. That order is optimal, since some graphs with
+missing fraction $1/(r-1)$ contain no transversal clique. The proof rests on
+an extension theorem for finite probability spaces. Consistent pair laws have a
+common joint law whenever every pair density is at most $1+1/B$, where
+$B=4r+O(\log r)$. We solve a linear system on three coordinates, and fixing one
+coordinate then increases the excess above independence by only a quadratic term.
+For fixed $r\ge4$ and large $n$, a theorem of Barber, K\"uhn, Lo, Osthus and
+Taylor gives exact $K_r$-decompositions under the refined degree bound. As a result,
+$r-2$ partial mutually orthogonal Latin squares can be completed at load
+$n/(10r)$, and at load $(7/64+o(1))n/r$ as $r\to\infty$. If every occupied cell
+is full, load $n/(8r+O(\log r))$ suffices. We also treat graphs without parts,
+transversal designs, Sherali--Adams relaxations and copulas. Lean verifies the
+extension theorem, the fractional decomposition and the optimal order. The integral
+results use the cited theorem and are proved in the text.
+\end{quotation}
+
+\section{Introduction and main results}
+A transversal chooses one vertex from each of $r$ parts. How many edges can
+each vertex lose to each other part while the surviving edges can still be covered
+exactly once by weighted transversal cliques? The answer, up to a constant
+factor, is $n/r$ for parts of size $n$. The essential step is to prescribe
+the distribution of every pair of choices simultaneously.
+
+Let $G$ be a simple $r$-partite graph on $V_1,\ldots,V_r$ with $|V_i|=n$.
+It is \emph{locally balanced} if, for each $x\in V_i$, the number
+$d_x=|N(x)\cap V_j|$ is independent of $j\ne i$. Write $\dd(G)=\min_x d_x$
+in this case. A \emph{fractional decomposition} assigns nonnegative weights
+to the copies of $K_r$ so that the weights on copies containing each edge
+sum to one. Summing over the edges from $x$ to $V_j$ gives the total weight
+of cliques through $x$ for every $j\ne i$. Thus local balance is necessary.
+
+For $r\ge3$ write
+\[
+ H_r=\sum_{j=3}^{r-1}\frac1j,\qquad D_r=9r-8,\qquad
+ \Dhar=8r-8+4H_r,
+\]
+where $H_3=0$. The harmonic sum is $O(\log r)$ by integral comparison.
+\begin{thm}[Fractional decomposition]\label{graph}
+Let $r\ge3$ and $n\ge1$. A locally balanced graph as above admits a fractional
+$K_r$-decomposition whenever
+\[
+ \dd(G)\ge (1-1/D)n
+ \qquad\text{for either } D=D_r\text{ or } D=\Dhar .
+\]
+\end{thm}
+\noindent
+The missing fraction $1/(r-1)$ can already preclude every transversal
+clique. Section~\ref{obstruction} proves this and the matching order bound.
+Section~\ref{fractional} treats graphs without parts and other patterns.
+Section~\ref{integral} gives exact decompositions at the harmonic threshold, for
+fixed $r$ and sufficiently large $n$, and completes partial Latin squares.
+
+\subsection{From pair laws to cliques}
+Let $(X_i,\mu_i)$ be finite probability spaces, $1\le i\le r$.
+We write $dx$ for integration against the law of the space containing $x$,
+regarding the spaces as disjoint. For points in distinct spaces write
+$W_{xy}=W_{ij}(x,y)$. The requirements are
+\begin{equation}\label{rows}
+ W_{xy}=W_{yx}\ge0,\qquad \int W_{xy}\,dy=1
+ \quad\text{for every $x$ and every other space.}
+\end{equation}
+They impose no condition on diagonal blocks. Atoms of mass zero are allowed,
+with \eqref{rows} still imposed there. The pair law is $W_{xy}\,dx\,dy$.
+
+\begin{thm}[Pair-marginal extension]\label{pair}
+Let $r\ge3$ and assume \eqref{rows}. Define
+\[
+ B_r=\frac{9r}{2}-5,\qquad \BH=4r-5+2H_r .
+\]
+For either $B=B_r$ or $B=\BH$, if $W_{xy}\le1+1/B$ on every pair of
+distinct spaces, there is a probability law $\PP$ on $\prod_i X_i$ with
+singletons $\mu_i$ and
+\[
+ \PP(t_i=x,t_j=y)=\mu_i(x)\mu_j(y)W_{xy}\qquad(i\ne j).
+\]
+\end{thm}
+
+The one-sided hypothesis matters. A pair can have probability zero, and the
+construction must then give mass zero to every tuple containing it. Even in
+the graph application the nonzero densities can vary with both endpoints.
+
+\begin{proof}[Proof of Theorem~\ref{graph} from Theorem~\ref{pair}]
+The hypothesis gives $d_x\ge(1-1/D)n>0$ for every vertex $x$.
+By local balance, counting the edges between parts $i$ and $j$ from their
+two ends gives
+\[
+ \sum_{x\in V_i}d_x=e(V_i,V_j)=\sum_{y\in V_j}d_y .
+\]
+The left side does not involve $j$, so this number is the same for every pair of
+parts. Call it $m_0$. It is positive because every $d_x$ is.
+On the parts and between them take
+\[
+ \mu_i(x)=\frac{d_x}{m_0},\qquad
+ W_{xy}=\frac{m_0}{d_xd_y}\,\mathbf 1_{\{xy\in E(G)\}} .
+\]
+Every neighbor contributes $1/d_x$ to the row sum at $x$. Also $m_0\le n^2$,
+so $W_{xy}\le(1-1/D)^{-2}$. For $D=2B+2$ this is at most $1+1/B$, since
+\[
+ \frac{1}{(1-1/D)^{-2}-1}=\frac{(D-1)^2}{2D-1}
+ =\frac{D-2}{2}+\frac D{2(2D-1)} .
+\]
+The two choices of $B$ give precisely the two denominators of
+Theorem~\ref{graph}. Each edge has probability $1/m_0$ under the resulting
+pair law. Every nonedge has probability zero, so nonnegativity excludes
+each tuple containing one. Give the clique represented by $t$ weight
+$m_0\PP(t)$. The order of the parts represents each clique just once.
+\end{proof}
+The division by $d_x$ and $m_0$ is the only place where positivity is needed.
+The argument uses the degree condition only through $m_0/(d_xd_y)\le1+1/B$. As
+$m_0\le n^2$, it therefore proves the slightly stronger statement that
+\begin{equation}\label{sharp}
+ \dd(G)\ge\sqrt{\frac{B}{B+1}}\;n
+\end{equation}
+suffices, for either $B=B_r$ or $B=\BH$. This small gain is what
+yields exact decompositions at the harmonic threshold in Section~\ref{integral}.
+
+\subsection{Context and proof strategy}
+Montgomery~\cite{partite} obtained a sufficient partite deficit of order
+$r^{-3}$. Longbrake, Simkin, Yepremyan and Zheng~\cite[Theorem 1.1]{lsyz}
+proved the bound $1/(30r^2)$ for sufficiently large $n$. Table~\ref{compare}
+compares it with Theorem~\ref{graph}, which holds for every $n$.
+For tripartite triangles see Bowditch and Dukes~\cite{bd}
+and the stronger asymptotic threshold below $0.769$ of Allsop et al.~\cite{ab}.
+For ordinary graphs Montgomery~\cite{ordinary} already obtained order $1/r$.
+The passage between fractional and exact thresholds in that setting is
+studied in~\cite{gklmo}. For the broader design problem see~\cite{gklo}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$ & Deficit in~\cite{lsyz} & Harmonic deficit & Ratio $30r^2/\Dhar$\\
+\midrule
+4 & $1/480$ & $1/25.33$ & 18.9\\
+5 & $1/750$ & $1/34.33$ & 21.8\\
+10 & $1/3000$ & $1/77.32$ & 38.8\\
+20 & $1/12000$ & $1/160.19$ & 74.9\\
+50 & $1/75000$ & $1/403.92$ & 185.7\\
+100 & $1/300000$ & $1/806.71$ & 371.9\\
+\bottomrule
+\end{tabular}
+\caption{Sufficient missing fractions, with $\Dhar$ rounded to two decimals. The
+authors of~\cite{lsyz} remark that their constant $30$ can be lowered to $18$. That
+would multiply the ratios by $3/5$.}\label{compare}
+\end{table}
+
+Theorem~\ref{pair} is an instance of the marginal problem, which asks when laws
+prescribed on overlapping sets of coordinates have a common extension. Vorob'ev~\cite{vorobev}
+characterized the systems of coordinate sets for which consistency alone suffices.
+The pairs from three or more coordinates are not such a system. See also
+Kellerer~\cite{kellerer}. An upper bound on the pair densities replaces the
+missing structural condition here.
+
+The proof fixes the first coordinate and treats every
+other pair separately. Each triple must produce the same conditional
+singleton law for a given partner. The difficulty is controlling the new
+pair densities through $r-3$ repetitions. If the initial cap is $1+a$,
+the next cap will be $1+a+O(a^2)$. Thus the reciprocal excess loses only
+a bounded amount per step. Sections~\ref{operator}--\ref{induction} give the proof.
+
+\para{Where $8r$ comes from.}
+On three coordinates we multiply the product $W_{xy}W_{xz}W_{yz}$ by a
+factor $1+b_{xy}+b_{xz}+b_{yz}$. To leading order each correction is at most
+$a^2$, plus $a^2/3$ from restoring the total mass. The three corrections raise the
+excess from $a$ to $a+3\cdot\frac43a^2=a+4a^2$, so $1/a$ drops by about $4$
+whenever a coordinate is fixed. After $r$ coordinates the admissible cap is about
+$1+1/(4r)$. Passing from degrees to densities squares $1-1/D$, which doubles
+$4r$ to $8r$. The harmonic sum collects the lower-order losses.
+
+\para{Relation to the hypergraph problem.}
+A companion paper~\cite{companion} treats fractional clique decompositions of
+$k$-uniform hypergraphs without parts, for every $k\ge2$. It uses a random partial
+transversal with prescribed inclusion probabilities. That law does not prescribe the
+pair marginals of full transversals, which the present problem requires and the
+linear system on three coordinates supplies. In the other direction,
+Corollary~\ref{noparts} deduces a bound for graphs without parts from
+the partite theorem.
+
+\section{A linear operator on three spaces}\label{operator}
+Fix spaces $X,Y,Z$ and suppose $W\le h=1+a$, where $0<a\le1/7$.
+The letters $x,y,z$ rotate with the spaces. Put
+\[
+ A_{xy}=h-W_{xy},\qquad k=1-a^2,\qquad L_{xy}=\int A_{xz}A_{yz}\,dz .
+\]
+Then $0\le A\le h$ and $\int A_{xy}\,dy=a$. Expansion and a change of
+summation order give
+\begin{equation}\label{overlap}
+ \int W_{xz}W_{yz}\,dz=k+L_{xy},\qquad
+ 0\le L_{xy}\le ha,\qquad \int L_{xy}\,dy=a^2 .
+\end{equation}
+Let $\mathcal V$ consist of real functions $b$ on the three unordered pair
+blocks, including pairs of density zero, satisfying at each point
+\[
+ s_x:=\int W_{xy}b_{xy}\,dy=\int W_{xz}b_{xz}\,dz .
+\]
+The mean $s=\int s_x\,dx$ is common to the three spaces by symmetry.
+For $\lambda=0,1$ seek a signed density with pair densities $\lambda W$ of the form
+\begin{equation}\label{triple}
+ T=W_{xy}W_{xz}W_{yz}(\lambda+b_{xy}+b_{xz}+b_{yz}).
+\end{equation}
+Impose on \emph{every} pair the equation
+\begin{equation}\label{system}
+ (\mathcal Lb)_{xy}:=(k+L_{xy})b_{xy}+
+ \int W_{xz}W_{yz}(b_{xz}+b_{yz})\,dz=\lambda(a^2-L_{xy}).
+\end{equation}
+Multiplication by $W_{xy}$ gives exactly the desired marginal equation.
+In particular $W_{xy}(\mathcal Lb)_{xy}$ is the $xy$ marginal of \eqref{triple}
+at $\lambda=0$, and the same holds for the other two pairs. The operator $\mathcal L$
+maps $\mathcal V$ into $\mathcal V$ because the two singleton integrals at $x$,
+\[
+ \int W_{xy}(\mathcal Lb)_{xy}\,dy=\iint T\,dy\,dz=\int W_{xz}(\mathcal Lb)_{xz}\,dz ,
+\]
+both equal the integral of the signed triple density over the other two coordinates. Likewise
+$W_{xy}(a^2-L_{xy})$ is the difference between $W_{xy}$ and the corresponding
+marginal of the uncorrected product. Hence the right side belongs to
+$\mathcal V$. Injectivity will suffice by finite dimension.
+
+\section{Two-sided estimates and invertibility}
+For any solution in $\mathcal V$, take extrema over all three blocks or spaces,
+\[
+ P=\max(0,\max b),\quad N=\max(0,\max(-b)),\quad m=\min s_x,\quad M=\max s_x.
+\]
+In the integral with $b_{xz}$ expand $W_{yz}=h-A_{yz}$. The result lies
+between $hs_x-haP$ and $hs_x+haN$ since $\int W_{xz}A_{yz}\,dz\le ha$.
+Do the same for $b_{yz}$. As $-a\le a^2-L_{xy}\le a^2$, the extremal pairs give
+\begin{equation}\label{ext}
+ (k-2ha)P\le\lambda a^2-2hm,\qquad
+ (k-2ha)N\le\lambda a+2hM .
+\end{equation}
+If $P=0$ then $b\le0$ and $m\le0$. If $N=0$ then $M\ge0$.
+
+The uncorrected singleton density at $x$ is $1+e_x$, where
+$e_x=-a^2+\int W_{xy}L_{xy}\,dy\in[-a^2,a^3]$ by \eqref{overlap}.
+Write $I=[-ha^2N,ha^2P]$. In the total integral of \eqref{triple} each
+correction contributes $ks$ plus an error in $I$, since
+$\iint W_{xy}L_{xy}\,dx\,dy\le ha^2$. Their sum is $-\lambda\int e_x\,dx$, so
+\begin{equation}\label{mean}
+ -s\le u:=\frac{\lambda a^3/3+ha^2P}{k},\qquad
+ s\le v:=\frac{\lambda a^2/3+ha^2N}{k}.
+\end{equation}
+At fixed $x$ the incident terms each give $ks_x$ plus an error in $I$.
+Expanding $(h-A_{xy})(h-A_{xz})$ in the opposite term gives
+\[
+ h^2s-h\int A_{xy}s_y\,dy-h\int A_{xz}s_z\,dz+
+ \iint A_{xy}A_{xz}W_{yz}b_{yz}\,dy\,dz .
+\]
+The last term belongs to $I$ since $\iint A_{xy}A_{xz}\,dy\,dz=a^2$.
+
+At $s_x=m$, the bounds $s_y\ge m$ and $s_z\ge m$ make each term
+with coefficient $-h$ at most $-ham$. The correction sum $-\lambda e_x$ is at least
+$-\lambda a^3$. At $s_x=M$, use $s_y\le M$ and $s_z\le M$ to bound each
+such term below by $-haM$, and $-\lambda e_x\le\lambda a^2$. Thus
+\begin{equation}\label{one}
+ -m\le\frac{\lambda a^3+3ha^2P+h^2v}{2(k-ha)},\qquad
+ M\le\frac{\lambda a^2+3ha^2N+h^2u}{2(k-ha)} .
+\end{equation}
+Here $k-ha=h(1-2a)>0$. Also $k=h(1-a)$ and $k-2ha=h(1-3a)$.
+Substitute \eqref{mean} and \eqref{one} into \eqref{ext}. The denominators
+$k-ha$ and $k$ have product $h^2(1-2a)(1-a)$. One factor $h$ cancels against the
+coefficient $2h$ in \eqref{ext} and the other against $h^2$ in \eqref{one}.
+Multiplying by the remaining $(1-2a)(1-a)>0$ gives
+\begin{align*}
+ h(1-a)(1-2a)(1-3a)P&\le\lambda a^2(1-2a)(1-a)+(1-a)(\lambda a^3+3ha^2P)
+   +h\bigl(\tfrac13\lambda a^2+ha^2N\bigr),\\
+ h(1-a)(1-2a)(1-3a)N&\le\lambda a(1-2a)(1-a)+(1-a)(\lambda a^2+3ha^2N)
+   +h\bigl(\tfrac13\lambda a^3+ha^2P\bigr).
+\end{align*}
+Collecting $P$ and $N$, and using $(1-2a)(1-3a)-3a^2=1-5a+3a^2$, we obtain
+$FP-JN\le\lambda p$ and $FN-JP\le\lambda q$, with
+\[
+ \begin{aligned}
+ F&=h(1-a)(1-5a+3a^2), &J&=h^2a^2,\\
+ p&=a^2((1-a)^2+h/3), &q&=a(1-a)^2+ha^3/3 .
+ \end{aligned}
+\]
+Put $R=F^2-J^2$, $U=Fp+Jq$, $V=Fq+Jp$ and $w=aR+3hU$.
+We give all the sign checks together. For a list $c=(c_0,\ldots,c_d)$ set
+$[c]_\beta=\sum_{i=0}^d c_i a^i(1-\beta a)^{d-i}$. Direct expansion gives
+\begin{align*}
+ F-J &= h[1,15,70,94]_7,\\
+ R-3V &= h(1-2a)[1,30,355,2066,5906,6750,696]_7,\\
+ aR-(1-a(4+7a))w &= a^3h^2(1-2a)[1,16,112,512,1204]_7,\\
+ aR-(1-9a/2)w &= \tfrac12 a^2h^2(1-2a)[1,34,386,1518,656]_{13}.
+\end{align*}
+Each right side is positive for $0<a\le1/\beta$ with its indicated subscript.
+Thus $F>J\ge0$. The inverse matrix has rows $(F,J)/R$ and $(J,F)/R$, so
+\begin{equation}\label{pn}
+ P\le\lambda U/R,\qquad N\le\lambda V/R .
+\end{equation}
+At $\lambda=0$ this proves injectivity. At $\lambda=1$ a solution therefore
+exists, and $3N\le3V/R<1$. Hence \eqref{triple} is nonnegative. Its pair
+marginals give total mass one.
+
+\section{Conditioning and extension}\label{induction}
+For a fixed $x$ use laws $W_{xy}\,dy$ and $W_{xz}\,dz$ and density
+\[
+ W^x_{yz}=W_{yz}(1+b_{xy}+b_{xz}+b_{yz})\le h(1+3U/R)=1+w/R .
+\]
+By \eqref{system} for $xy$, $\int W^x_{yz} W_{xz}\,dz=1$ even if $W_{xy}=0$.
+The $xz$ equation gives the other row identity. The $yz$ equation gives
+$\int W_{xy}W_{xz}W^x_{yz}\,dx=W_{yz}$. No division by a pair density occurs.
+The last two sign checks, divided by $aw>0$, give the loss bounds
+\[
+ \frac1a-\frac Rw\le 4+7a\quad(a\le1/7),\qquad
+ \frac1a-\frac Rw\le 9/2\quad(a\le1/13).
+\]
+
+For $r=3$ the triangle suffices since $B_3=17/2$ and $\widetilde B_3=7$.
+For $r\ge4$ take $a=1/B_r$ or $1/\BH$. In the first case $B_r\ge13$ and
+$B_r-B_{r-1}=9/2$. In the second,
+\[
+ 4+7a\le4+\frac7{4r-5}\le4+\frac2{r-1}
+       =\BH-\widetilde B_{r-1}.
+\]
+Thus $w/R$ is at most the next allowed excess in either case.
+Solve one triangle on $1,i,j$ for each $1<i<j$. Given $x\in X_1$ the law
+$W_{xy}\,dy$ on $X_i$ is independent of the partner. Apply induction to these
+laws and the conditional densities, then mix over $x$ with law $\mu_1$.
+The tilted singletons give the pairs with coordinate $1$, and the integral
+identity for $yz$ recovers every other pair. This proves Theorem~\ref{pair}.
+\hfill$\square$
+
+\section{The obstruction and the optimal order}\label{obstruction}
+Let $\Delta(r)$ be the supremum of the real numbers $\delta$ for which
+$\dd(G)\ge(1-\delta)n$ guarantees a fractional decomposition for every
+locally balanced $G$ with $r$ equal parts of any positive size.
+Allowing empty parts adds only a vacuous case.
+\begin{thm}[Order of the uniform deficit]\label{order}
+For $r\ge3$,
+\[
+ \frac1{9r-8}\le\frac1{\Dhar}\le\Delta(r)\le\frac1{r-1}.
+ \qquad\text{In particular}\qquad \Delta(r)=\Theta(1/r).
+\]
+\end{thm}
+\begin{proof}
+Theorem~\ref{graph} gives both guarantees. Indeed $D_r-\Dhar=r-4H_r$
+is positive at $r=3,4$ and its increment $1-4/r$ is nonnegative thereafter.
+For any integer $k\ge1$ put $k$ vertices of each of $r-1$ colors in each part,
+so $n=(r-1)k$. Join vertices precisely when both parts and colors differ.
+Every vertex has $(r-2)k=(1-1/(r-1))n$ neighbors in each other part.
+A transversal clique would assign distinct colors to all $r$ parts.
+This is impossible, yet there are edges. The guarantee therefore fails at
+$1/(r-1)$ and above. The bounds lie between $1/(9r)$ and $2/r$.
+\end{proof}
+
+The obstruction gives a lower bound on the required \emph{degree} and an upper
+bound on the tolerable \emph{deficit}. It matches the order only, and stronger
+constants are known. Our colored graph is the starting point of Barber, K\"uhn,
+Lo, Osthus and Taylor~\cite[Proposition 3.1]{bk}, who add regular graphs inside
+the color classes. Every transversal clique must then use an added edge, and counting
+edges gives $\Delta(r)\le1/(r+1)$. For $r\ge4$ the partite examples of Delcourt,
+Henderson, Lesgourgues and Postle~\cite[Theorem 1.7]{dhlp}, obtained through
+Montgomery's reduction~\cite{partite}, improve the constant further. The graphs above have the
+separate feature that they contain no transversal clique at all.
+
+Because $k$ is arbitrary, the obstruction also applies to guarantees
+restricted to sufficiently large $n$. Passing from a bound
+uniform in $n$ to an asymptotic degree threshold therefore cannot change the order
+of the allowed deficit.
+
+\begin{prop}[Order of the density cap]\label{caporder}
+For $r\ge3$ the conclusion of Theorem~\ref{pair} fails for some $W$ satisfying
+\eqref{rows} and $W_{xy}\le1+1/(r-2)$. Thus the optimal universal excess
+above one is also of order $1/r$.
+\end{prop}
+\begin{proof}
+Give each coordinate the uniform law on $r-1$ colors. Let the density be zero when
+two colors agree and $(r-1)/(r-2)$ when they differ. These rows sum to one
+against the uniform law. A joint law would make all $r$ colors distinct almost
+surely, which is impossible. Theorem~\ref{pair} gives the matching lower bound.
+\end{proof}
+
+\section{Other fractional decompositions}\label{fractional}
+The results of this section are short deductions from Theorems~\ref{graph}
+and~\ref{pair}. As before, $D$ is either $D_r$ or $\Dhar$.
+
+\begin{cor}[Graphs without parts]\label{noparts}
+Let $r\ge3$. Every graph $G$ on $n$ vertices with minimum degree at least
+$(1-1/D)n$ has a fractional $K_r$-decomposition.
+\end{cor}
+\begin{proof}
+Take $r$ copies of $V(G)$ and join $(x,i)$ to $(y,j)$ precisely when $i\ne j$
+and $xy\in E(G)$. The resulting $r$-partite graph is locally balanced, and $(x,i)$
+has $\deg_G(x)$ neighbors in each other part. Apply Theorem~\ref{graph}. Since
+$G$ has no loops, every transversal clique projects to a copy of $K_r$ in $G$.
+Give each copy the total weight of the cliques above it. An edge of $G$ has
+$r(r-1)$ lifts, each of load one, so dividing all weights by $r(r-1)$ gives
+load one on every edge.
+\end{proof}
+The construction and this deduction are Montgomery's~\cite{partite}, and only the input
+bound is new. The result has the same order $1/r$ as the theorem of~\cite{ordinary},
+where the deficit is $1/(100r)$ for $r\ge4$. We do not claim the best constant for graphs without parts.
+
+\begin{cor}[Transversal patterns]\label{patterns}
+Let $G$ be as in Theorem~\ref{graph}, and let $F$ be a graph with at least one
+edge and at most $r$ vertices.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[\textup{(a)}] $G$ has a fractional decomposition into copies of $F$ that meet
+every part at most once.
+\item[\textup{(b)}] Fix an injection $\varphi$ from $V(F)$ to the set of parts. The edges of
+$G$ between the parts $\varphi(u)$ and $\varphi(v)$, over all $uv\in E(F)$,
+have a fractional decomposition into copies of $F$ in which each $u$ lies in $\varphi(u)$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Let $s=|V(F)|$ and take the clique weights of Theorem~\ref{graph}. For (a), consider
+all injections of $V(F)$ into the vertex set of a clique. A fixed edge of the
+clique is the image of an edge of $F$ under exactly
+\[
+ M=2|E(F)|\,\frac{(r-2)!}{(r-s)!}
+\]
+of them. Give each resulting copy of $F$ the clique weight divided by $M$ and add over
+all cliques and injections. Every edge of $G$ then has load one. For (b), keep in each clique only the copy of $F$
+prescribed by $\varphi$, at full weight. Each edge in a required pair of parts
+retains its load, and no other edge is used.
+\end{proof}
+If the parts are regarded as vertex colors, these copies are rainbow. The bound
+on $|V(F)|$ is forced, since a copy meeting every part at most once has at most $r$ vertices.
+
+\para{Bounded clique weights.}
+The weights in Theorem~\ref{graph} can be taken to be at most $C_r\,n^{2-r}$, where
+$C_r$ depends only on $r$. To see this, compare the law $\PP$ of Theorem~\ref{pair}
+with the product law. For $r=3$ its density is
+$W_{xy}W_{xz}W^x_{yz}\le(8/7)^2(1+w/R)<2$, because $1/a-R/w\le5$ and
+$1/a\ge7$ give $w/R\le1/2$. For larger $r$, the law conditioned
+on $x\in X_1$ is bounded by induction relative to the product of the laws
+$W_{xy}\,dy$, each of which has density at most $8/7$. Hence
+$\PP(t)\le C'_r\prod_i\mu_i(t_i)$ for some $C'_r$. In the graph application
+$\mu_i(x)\le n/m_0$ and $m_0\ge(1-1/D)n^2$, so
+$m_0\PP(t)\le C'_r\,m_0(n/m_0)^r\le C_r\,n^{2-r}$. This order is optimal. The total weight
+is $m_0$ and there are at most $n^r$ transversals, so some clique
+has weight at least $m_0/n^r\ge(1-1/D)n^{2-r}$.
+
+\section{Exact decompositions and Latin squares}\label{integral}
+The results of this section combine Theorem~\ref{pair} with an external theorem of
+Barber, K\"uhn, Lo, Osthus and Taylor~\cite{bk}. They are proved here and are
+not part of the Lean development.
+
+\subsection{Exact decompositions at the harmonic threshold}
+Let $\dd^*_{K_r}$ be the limsup over $n$ of the infimum
+of sufficient fractional degree ratios for balanced $K_r$-divisible graphs, as in~\cite{bk}.
+Their divisibility means exactly local balance. Corollary~1.6 of~\cite{bk} states that for
+every $r\ge3$ and $\varepsilon>0$ there is an $n_0$ such that a locally balanced
+$r$-partite graph with parts of size $n\ge n_0$ and
+$\dd(G)\ge(\dd^*_{K_r}+\varepsilon)n$ has an edge partition into copies of $K_r$. Put
+\[
+ \Er=\Dhar-\tfrac12=8r-\tfrac{17}2+4H_r .
+\]
+\begin{cor}[Exact decomposition]\label{integralgraph}
+Fix $r\ge4$. For all sufficiently large $n$, every locally balanced $r$-partite graph
+with parts of size $n$ and
+$\dd(G)\ge(1-1/\Er)n$ has an edge partition into copies of $K_r$. In particular
+the deficits $1/\Dhar$ and $1/(9r-8)$ suffice.
+\end{cor}
+\begin{proof}
+Write $B=\BH$, so $\Dhar=2B+2$ and $\Er=2B+\frac32$. By \eqref{sharp},
+\[
+ \dd^*_{K_r}\le\sqrt{\frac B{B+1}} .
+\]
+Direct expansion gives
+\[
+ \frac1{(1-1/\Er)^{-2}-1}=\frac{(\Er-1)^2}{2\Er-1}=B+\frac1{8(2B+1)}>B .
+\]
+Hence $(1-1/\Er)^{-2}<1+1/B$, and the number
+\[
+ \xi=\Bigl(1-\frac1{\Er}\Bigr)-\sqrt{\frac B{B+1}}
+\]
+is positive. It depends only on $r$. Thus $\dd(G)\ge(\dd^*_{K_r}+\xi)n$, and
+Corollary~1.6 of~\cite{bk} with $\varepsilon=\xi$ applies. The last claim holds because
+$\Er<\Dhar<9r-8$ by the proof of Theorem~\ref{order}.
+\end{proof}
+The positive margin $\varepsilon$ required by the external theorem is paid for entirely
+by the slack in \eqref{sharp}, so none of the harmonic deficit is lost. The threshold
+$n_0$ is not explicit. Under the hypotheses of Corollary~\ref{integralgraph}, the proof of
+Corollary~\ref{patterns}(b) also gives an exact edge partition into the prescribed copies of $F$.
+
+\subsection{Partial mutually orthogonal Latin squares}
+Use one $n\times n$ grid and $r-2$ colors, each with its own alphabet of
+$n$ symbols. Each cell can have at most one symbol of each color. In a
+partial Latin square a symbol cannot repeat in a row or column. Mutual
+orthogonality means that no pair of symbols of different colors occurs
+together in two cells. Count a cell as occupied if it carries \emph{any}
+color, counting it once even when several colors are present. The load is
+the largest occupied-cell count in any row or column or occurrence count
+of any one colored symbol.
+
+\begin{cor}[Partial MOLS]\label{mols}
+Fix $r\ge4$ and let $n$ be sufficiently large. Every such system of load at most
+\[
+ \beta_r n,\qquad \beta_r=\frac1{\Dhar}\Bigl(1-\frac{r-1}{\Dhar}\Bigr),
+\]
+extends to $r-2$ mutually orthogonal Latin squares. If every occupied cell already carries
+all colors, load $n/\Er$ suffices, and in particular $n/\Dhar$ and $n/(9r-8)$. Moreover
+\[
+ \beta_r>\frac8{9(9r-8)}>\frac1{2(9r-8)},\qquad
+ \beta_r\ge\frac1{10r},\qquad
+ \beta_r=\Bigl(\frac7{64}+o(1)\Bigr)\frac1r\quad(r\to\infty).
+\]
+\end{cor}
+
+The simple loads $n/(10r)$ and $n/(2(9r-8))$ are thus always admissible. The general reduction
+in~\cite[Corollary 3.2]{bk} has the same two cases, and it loses a
+factor four when some cells are partly filled. Here the greedy step may use the
+whole degree allowance, and the loss is only the factor $1-(r-1)/\Dhar\ge7/8$. The
+arXiv text of that corollary defines the load via $\beta n$ and divides by $n$ again in
+the liminf, so we argue directly from Corollary~\ref{integralgraph}.
+
+\begin{proof}
+Take $r$ parts of size $n$ for rows, columns and the colored alphabets.
+Each occupied cell gives a clique on its row, column and specified symbols.
+These cliques are edge-disjoint. Row--column pairs identify cells,
+row--symbol and column--symbol pairs are unique by the Latin condition,
+and symbol--symbol pairs are unique by orthogonality. Conversely a partition
+of the complete partite graph into transversal cliques containing these
+prescriptions fills each cell once and enforces all the required conditions.
+
+Suppose first that every occupied cell is full, and delete its clique.
+Each deletion costs each incident vertex one neighbor in each other part.
+The remainder is locally balanced and has partite degree at least
+$n-n/\Er$. Apply Corollary~\ref{integralgraph} and restore the deleted cliques.
+
+In general write $D=\Dhar$ and $\ell=\lfloor n/\Er\rfloor$, and let $n\ge2D\Er$. Then
+$n/\Er-n/D=n/(2D\Er)\ge1$, so $\ell>n/D$. There are
+$q\le\beta_rn^2$ occupied cells. Extend their cliques one vertex at a time,
+reserving the edges of all cliques, including those still to be processed.
+Keep every vertex in at most $\ell$ current cliques. Initially it lies in at most
+$\beta_rn<n/D<\ell$. Suppose a clique has no vertex in some part. Every clique has at most one
+vertex there, so at most $q/\ell$ vertices of that part lie in $\ell$
+cliques already. Each of the at most $r-1$ vertices selected for this clique lies in at most $\ell$
+cliques, and so its reserved edges exclude at most $\ell$ vertices of the part. An
+admissible vertex exists if
+\begin{equation}\label{greedy}
+ q<\ell\bigl(n-(r-1)\ell\bigr).
+\end{equation}
+The function $x(n-(r-1)x)$ is strictly increasing for $x\le n/(2(r-1))$. It equals
+$\beta_rn^2$ at $x=n/D$, and $n/D<\ell\le n/\Er<n/(2(r-1))$.
+This proves \eqref{greedy}. Adding the vertex keeps the cliques edge-disjoint and
+every vertex in at most $\ell$ of them.
+
+When all cliques are full, delete them. The remaining partite graph is locally balanced
+with partite degree at least $n-\ell\ge(1-1/\Er)n$. Apply Corollary~\ref{integralgraph} and
+restore the cliques. The unique clique on each row--column edge now
+extends the prescribed cell.
+
+It remains to estimate $\beta_r$. The function $x(1-(r-1)x)$ increases for
+$x\le1/(2(r-1))$, and $1/(9r-8)<1/D\le1/(8(r-1))$. Since $(r-1)/(9r-8)<1/9$, the
+first bound follows. For the second, $D\ge8(r-1)$ gives $\beta_r\ge7/(8D)$. Also
+$H_r\le\int_2^{r-1}dt/t=\log\frac{r-1}2\le\frac{r-1}{2e}$, because $\log x\le x/e$.
+Hence $D\le(8+2/e)(r-1)<35r/4$, and $\beta_r\ge1/(10r)$.
+The asymptotic formula follows from $D=8r+O(\log r)$.
+\end{proof}
+The proof shows more. Fix $r\ge4$, let $n$ be sufficiently large and put
+$\ell=\lfloor n/\Er\rfloor$. If the initial load is at most $\ell$ and the total number $q$
+of occupied cells satisfies \eqref{greedy}, then the system can be completed.
+
+\subsection{Transversal designs and orthogonal arrays}
+A $\TD_\lambda(r,n)$ is a multiset of transversals in which each cross-part
+pair occurs $\lambda$ times. Writing the transversals as rows gives the
+equivalent strength-two array $\OA(\lambda n^2,r,n,2)$, since each pair
+of columns displays each ordered pair of symbols exactly $\lambda$ times.
+
+\begin{cor}[Layered completion]\label{design}
+For $r,n$ as in Corollary~\ref{mols} and any integer $\lambda\ge1$, suppose
+the prescribed transversals split into $\lambda$ layers. Within each layer
+no cross-part pair repeats and each point occurs at most $n/\Er$ times.
+Then they extend to a $\TD_\lambda(r,n)$. In particular $n/\Dhar$ and $n/(9r-8)$
+occurrences are allowed.
+\end{cor}
+\begin{proof}
+Use the first two parts as grid axes in each layer and apply the full-cell
+case of Corollary~\ref{mols}. Superpose the $\lambda$ completions, counting
+multiplicities. Empty layers are allowed. This proves existence as well.
+\end{proof}
+
+Different layers may share blocks. The assertion requires a partition into
+layers satisfying the given hypotheses. A bound of $\lambda$ on pair
+multiplicities alone does not supply such a partition. For example, take
+$r=4$, $\lambda=2$ and the three transversals
+\[
+ (0,0,0,0),\qquad(0,0,1,1),\qquad(0,1,0,1).
+\]
+No cross-part pair occurs three times, but each two transversals agree
+in two positions. They require three separate layers even for arbitrarily
+large alphabets. This example concerns the layering hypothesis only.
+
+\section{Two reformulations}\label{reform}
+\subsection{Exactness for pair data}
+For finite alphabets use the level-two Sherali--Adams convention of local
+distributions on sets of at most two coordinates~\cite{sa}. Thus a feasible
+point consists of singleton laws $\mu_i$ and pair tables $\pi_{ij}$, with
+nonnegative entries, the given singleton projections, and transpose symmetry.
+Let $\SA$ be this set and $\mathcal M$ the convex hull of the tables of
+deterministic assignments. For either cap in Theorem~\ref{pair}, define
+\[
+ \mathcal C_B=\{(\mu,\pi):\
+ \pi_{ij}(x,y)\le(1+1/B)\mu_i(x)\mu_j(y)
+ \text{ for all }i\ne j,x,y\}.
+\]
+\begin{cor}\label{exact}
+For $r\ge3$ one has $\SA\cap\mathcal C_B=\mathcal M\cap\mathcal C_B$.
+\end{cor}
+\begin{proof}
+A distribution on assignments gives consistent tables. Conversely divide
+each pair entry by the product of the singleton masses where positive
+and put $W=1$ on pairs touching a zero atom. The entries there vanish by
+consistency. Every row now satisfies \eqref{rows}, including zero rows.
+Theorem~\ref{pair} expresses the tables as a mixture of assignments.
+\end{proof}
+For example, if the tables give no mass to forbidden pairs, every
+positive-weight assignment in this mixture avoids them. For a sum of
+pair costs the table value is the expected cost of this mixture. The
+identity concerns realizability inside the cap, which can be nonlinear
+in the singleton variables. It gives no unrestricted integrality claim.
+
+\subsection{Copulas}
+A copula here is a probability law on a unit cube with uniform
+one-dimensional projections. For background on compatibility of bivariate
+copulas see~\cite{copula}.
+\begin{cor}
+Suppose one bivariate copula is prescribed for each unordered pair of
+$r\ge3$ coordinates. If their Lebesgue densities are bounded almost
+everywhere by $1+1/B$, for either choice in Theorem~\ref{pair}, then they
+are the bivariate projections of a common $r$-dimensional copula.
+\end{cor}
+\begin{proof}
+Partition $[0,1]$ into $m$ equal intervals, assigning endpoints consistently.
+Use interval labels with mass $1/m$ and pair densities $m^2$ times the
+prescribed rectangle masses. The uniform projections give the row
+conditions, and rectangle averages preserve the cap. Extend the labels
+by Theorem~\ref{pair}. Given the labels, sample independently and uniformly
+within the chosen intervals. The resulting measure has uniform singletons
+and the correct masses on every pair of grid intervals.
+
+By weak compactness of probability measures on the compact cube, take a
+weakly convergent subsequence as $m\to\infty$. For any continuous function
+on a pair of coordinates, the difference of its two integrals against the
+lifted and prescribed pair laws is at most its modulus of continuity at
+$\sqrt{2}/m$, by summing over the rectangles. Thus the limit has every
+prescribed projection. No density assumption on the joint law is needed.
+\end{proof}
+
+\section{Formalization and verification}
+The Lean 4.37.0 development uses Mathlib v4.37.0 and consists of 16 modules,
+including the root \texttt{Pair}. It proves Theorem~\ref{pair}, Theorem~\ref{graph},
+the obstruction at deficit $1/(r-1)$ and the order $\Delta(r)=\Theta(1/r)$.
+The compiled modules were replayed by \texttt{leanchecker}
+against the imported environment. In the table, prefix each name by
+\texttt{PairExtension.} and each module by \texttt{Pair.}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Declaration & Module\\
+\midrule
+Triangle & \texttt{Link.triangle} & \texttt{Triangle}\\
+Theorem~\ref{pair}, linear & \texttt{pairExtensionLinear} & \texttt{Thresholds}\\
+Theorem~\ref{pair}, harmonic & \texttt{pairExtensionHarmonic} & \texttt{Thresholds}\\
+Theorem~\ref{graph}, linear & \texttt{Partite.decompositionLinear} & \texttt{Decomposition}\\
+Theorem~\ref{graph}, harmonic & \texttt{Partite.decompositionHarmonic} & \texttt{Decomposition}\\
+Obstruction degree & \texttt{Partite.coloredDegree} & \texttt{Obstruction}\\
+Nonexistence & \texttt{Partite.noDecomposition} & \texttt{Obstruction}\\
+Linear and obstruction bounds & \texttt{Partite.deficitBounds} & \texttt{Order}\\
+Asymptotic order & \texttt{Partite.optimalOrder} & \texttt{Order}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The only axioms reported for these declarations are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+A separate file restates the definitions and six main statements using Mathlib alone, and
+Lake Comparator confirms that the development proves exactly those statements. The
+distribution contains the commands and transcripts.
+
+The following parts are proved only in the text. They are the slightly stronger condition
+\eqref{sharp}, the comparison of $\Dhar$ with $D_r$, Proposition~\ref{caporder} and all
+of Sections~\ref{fractional}--\ref{reform}. Among these, only
+Corollaries~\ref{integralgraph}--\ref{design} and the remarks after them rely on the external theorem
+of~\cite[Corollary 1.6]{bk}. A script in the distribution checks in exact rational arithmetic
+the polynomial identities of Sections~\ref{operator}--\ref{induction}, the inequalities of
+Section~\ref{integral} and the entries of Table~\ref{compare}.
+
+\subsection*{Acknowledgements}
+James Kurz used AI assistance in developing the argument, checking estimates,
+writing Lean proofs and preparing the exposition. The formalization relies
+on Lean and Mathlib.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{ab} J. Allsop, C. Bowtell, T. Lesgourgues and K. Petrova.
+Improved bounds on completion of partial Latin squares. Preprint, 2026. \arx{2609.37877}.
+\bibitem{bk} B. Barber, D. K\"uhn, A. Lo, D. Osthus and A. Taylor.
+Clique decompositions of multipartite graphs and completion of Latin squares.
+\emph{J. Combin. Theory Ser. A} \textbf{151} (2017), 146--201. \arx{1603.01043}.
+\bibitem{bd} F. C. Bowditch and P. J. Dukes.
+Fractional triangle decompositions of dense 3-partite graphs.
+\emph{J. Comb.} \textbf{10} (2019), 255--282. \arx{1510.08998}.
+\bibitem{dhlp} M. Delcourt, C. Henderson, T. Lesgourgues and L. Postle.
+Beyond Nash-Williams: Counterexamples to clique decomposition thresholds for
+all cliques larger than triangles. \emph{Proc. Amer. Math. Soc.} \textbf{154}
+(2026), 4107--4125. \arx{2508.20819}.
+\bibitem{copula} F. Durante, E. P. Klement and J. J. Quesada-Molina.
+Bounds for trivariate copulas with given bivariate marginals.
+\emph{J. Inequal. Appl.} \textbf{2008} (2008), 161537. \arx{0711.2409}.
+\bibitem{gklmo} S. Glock, D. K\"uhn, A. Lo, R. Montgomery and D. Osthus.
+On the decomposition threshold of a given graph.
+\emph{J. Combin. Theory Ser. B} \textbf{139} (2019), 47--127. \arx{1603.04724}.
+\bibitem{gklo} S. Glock, D. K\"uhn, A. Lo and D. Osthus.
+The existence of designs via iterative absorption: hypergraph $F$-designs
+for arbitrary $F$. \emph{Mem. Amer. Math. Soc.} \textbf{284} (2023), no.~1406. \arx{1611.06827}.
+\bibitem{kellerer} H. G. Kellerer.
+Verteilungsfunktionen mit gegebenen Marginalverteilungen.
+\emph{Z. Wahrscheinlichkeitstheorie verw. Geb.} \textbf{3} (1964), 247--270.
+\href{https://doi.org/10.1007/BF00534912}{doi:10.1007/BF00534912}.
+\bibitem{companion} J. Kurz.
+The optimal exponent for fractional clique decompositions of hypergraphs.
+Companion manuscript, 2026.
+\bibitem{lsyz} S. Longbrake, M. Simkin, L. Yepremyan and M. Zheng.
+An improved minimum degree threshold for fractional clique decompositions
+in partite graphs. Preprint, 2026. \arx{2611.08432}.
+\bibitem{partite} R. Montgomery.
+Fractional clique decompositions of dense partite graphs.
+\emph{Combin. Probab. Comput.} \textbf{26} (2017), 911--943. \arx{1603.01039}.
+\bibitem{ordinary} R. Montgomery.
+Fractional clique decompositions of dense graphs.
+\emph{Random Structures Algorithms} \textbf{54} (2019), 779--796. \arx{1711.03382}.
+\bibitem{sa} H. D. Sherali and W. P. Adams.
+A hierarchy of relaxations between the continuous and convex hull representations
+for zero-one programming problems. \emph{SIAM J. Discrete Math.} \textbf{3}
+(1990), 411--430. \href{https://doi.org/10.1137/0403036}{doi:10.1137/0403036}.
+\bibitem{vorobev} N. N. Vorob'ev.
+Consistent families of measures and their extensions.
+\emph{Theory Probab. Appl.} \textbf{7} (1962), 147--163.
+\href{https://doi.org/10.1137/1107014}{doi:10.1137/1107014}.
+\end{thebibliography}
+\endgroup
+\end{document}
