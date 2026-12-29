@@ -8,7 +8,7 @@ Suppose you build teams by choosing one person from each of several departments,
 
 The same mathematics governs Latin squares, the grids behind balanced experiments, tournament schedules and error-correcting codes. We show that a set of partly filled, mutually compatible Latin squares can always be completed when the grid is large and no row, column or symbol is used too often. The engine is a general fact about probability. It says when separate rules for each pair of choices can be combined into one consistent random choice.
 
-[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Lean proof](lean/Pair.lean) · [Formal statements only](lean/PalomarChallenge.lean)
+[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Lean proof](lean/Pair.lean) · [Formal statements only](lean/PalomarChallenge.lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25760609) · [Hexagon](https://hexagonmath.org/abs/2612.11359)
 
 ## Key results
 
